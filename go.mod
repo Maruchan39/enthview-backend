@@ -1,9 +1,10 @@
-module github.com/Maruchan39/enthview-backend
+module enthview-backend
 
 go 1.27.0
 
+require github.com/labstack/echo/v4 v4.16.6
+
 require (
-	github.com/labstack/echo/v4 v4.16.6 // indirect
 	github.com/labstack/gommon v0.5.0 // indirect
 	github.com/mattn/go-colorable v0.1.15 // indirect
 	github.com/mattn/go-isatty v0.0.22 // indirect

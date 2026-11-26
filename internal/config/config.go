@@ -1,7 +1,7 @@
 package config
 
 import (
-	"github.com/Maruchan39/enthview-backend/pkg/database"
+	"enthview-backend/pkg/database"
 )
 
 type Config struct {

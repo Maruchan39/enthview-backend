@@ -1,7 +1,7 @@
 package provider
 
 import (
-	"github.com/Maruchan39/enthview-backend/internal/config"
+	"enthview-backend/internal/config"
 
 	"github.com/labstack/echo/v4"
 )
