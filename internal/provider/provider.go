@@ -2,6 +2,7 @@ package provider
 
 import (
 	apierror "enthview-backend/internal/api/error"
+	"enthview-backend/internal/api/health"
 
 	"enthview-backend/internal/config"
 	"enthview-backend/pkg/bootstrap"
@@ -25,6 +26,7 @@ func (p *Provider) Provide() {
 	p.provideEcho()
 	validator.Provide()
 	apierror.Provide()
+	health.Provide()
 }
 
 func (p *Provider) PrepareEcho() {
