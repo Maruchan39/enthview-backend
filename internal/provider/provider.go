@@ -6,6 +6,7 @@ import (
 
 	"enthview-backend/internal/config"
 	"enthview-backend/pkg/bootstrap"
+	"enthview-backend/pkg/database"
 	"enthview-backend/pkg/jsonhttp"
 	"enthview-backend/pkg/validator"
 
@@ -26,6 +27,8 @@ func (p *Provider) Provide() {
 	p.provideEcho()
 	validator.Provide()
 	apierror.Provide()
+
+	database.Provide()
 	health.Provide()
 }
 
