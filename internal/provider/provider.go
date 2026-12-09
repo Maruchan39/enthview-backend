@@ -3,6 +3,7 @@ package provider
 import (
 	apierror "enthview-backend/internal/api/error"
 	"enthview-backend/internal/api/health"
+	"fmt"
 
 	"enthview-backend/internal/config"
 	"enthview-backend/pkg/bootstrap"
@@ -24,6 +25,7 @@ func New() *Provider {
 }
 
 func (p *Provider) Provide() {
+	p.provideConfig()
 	p.provideEcho()
 	validator.Provide()
 	apierror.Provide()
@@ -48,6 +50,19 @@ func (p *Provider) PrepareEcho() {
 		p.Echo.Validator = validator
 		p.Echo.HTTPErrorHandler = errorHandler.Handle
 	})
+}
+
+func (p *Provider) provideConfig() {
+	configData, err := config.Load()
+	if err != nil {
+		bootstrap.Die(fmt.Sprintf("%+v", err))
+	}
+
+	p.config = configData
+
+	bootstrap.Provide(func() *config.Config { return p.config })
+	bootstrap.Provide(func(config *config.Config) *database.MySQLConfig { return &config.Database.MySQL })
+
 }
 
 func (p *Provider) provideEcho() {
