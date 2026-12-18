@@ -1,11 +1,8 @@
 package error
 
 const (
-	GroupGeneral  = 100
-	GroupSignup   = 200
-	GroupURL      = 300
-	GroupOffer    = 400
-	GroupOfferURL = 500
+	GroupGeneral = 100
+	GroupUser    = 200
 )
 
 const (
@@ -22,6 +19,5 @@ const (
 	MessageUnexpectedError = "an unexpected error has occurred"
 	MessageValidationError = "validation error"
 
-	MessageURLNotFound      = "url not found"
-	MessageOfferURLNotFound = "offer url not found"
+	MessageUserNotFound = "user not found"
 )

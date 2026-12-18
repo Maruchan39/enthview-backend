@@ -7,7 +7,7 @@ import (
 
 type User struct {
 	entity.Entity
-	Username          string     `gorm:"size:32;uniqueIndex" json:"username"`
+	Username          string     `gorm:"size:32;index" json:"username"`
 	TokenHash         string     `gorm:"size:64;uniqueIndex" json:"-"`
 	Car               Car        `gorm:"embedded" json:"car"`
 	LocationSharing   bool       `json:"location_sharing"`

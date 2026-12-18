@@ -3,9 +3,11 @@ package provider
 import (
 	apierror "enthview-backend/internal/api/error"
 	"enthview-backend/internal/api/health"
+	apiuser "enthview-backend/internal/api/user"
 	"fmt"
 
 	"enthview-backend/internal/config"
+	"enthview-backend/internal/module/user"
 	"enthview-backend/pkg/bootstrap"
 	"enthview-backend/pkg/database"
 	"enthview-backend/pkg/jsonhttp"
@@ -31,7 +33,9 @@ func (p *Provider) Provide() {
 	apierror.Provide()
 
 	database.Provide()
+	user.Provide()
 	health.Provide()
+	apiuser.Provide()
 }
 
 func (p *Provider) PrepareEcho() {
